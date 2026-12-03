@@ -726,7 +726,13 @@ body.won .vital { opacity: 0; transition-delay: 1.4s; }
     holding = false; p = 0; scratchDone = false; sMoves = 0;
     beat.style.animationDuration = ''; box.style.transform = ''; setWand(-25); vital.textContent = '--';
     alertEl.className = 'alert';
-    startHeal();
+    // si ricomincia dal consenso informato
+    state = 'consent'; stage.classList.remove('heal'); plasters = 0;
+    setRing(0, '0/3', true); setHint('Il pacco è ferito!<br>Mettigli 3 cerotti');
+    const consent = $('consent');
+    $('sheet').classList.remove('signed');
+    consent.hidden = false; void consent.offsetWidth; consent.classList.remove('gone');
+    sizeSign();
   });
 })();
 </script>
