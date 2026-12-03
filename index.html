@@ -220,6 +220,8 @@ body.won .vital { opacity: 0; transition-delay: 1.4s; }
   transition: opacity .6s ease;
 }
 .scratched .scratch canvas { opacity: 0; pointer-events: none; }
+.scratch .amount { visibility: hidden; }
+.scratchready .scratch .amount { visibility: visible; }
 .scratchhint { font-size: .95rem; color: var(--muted); opacity: 0; transform: translateY(12px); }
 .scratchhint::before { content: "☝ "; }
 .scratched .scratchhint { display: none; }
@@ -645,9 +647,9 @@ body.won .vital { opacity: 0; transition-delay: 1.4s; }
       tone(500, .15, { gain: .05 }); tone(750, .2, { gain: .05, delay: .1 }); tone(1000, .3, { gain: .05, delay: .2 });
     }, 650);
     later(() => {
+      initScratch(); stage.classList.add('scratchready');
       stage.classList.add('won'); body.classList.add('won');
       later(() => { vibrate(80); tone(300, .12, { type: 'square', gain: .03 }); }, 1150);
-      later(initScratch, 1350);
     }, 1150);
   }
 
@@ -718,7 +720,7 @@ body.won .vital { opacity: 0; transition-delay: 1.4s; }
     e.stopPropagation();
     timers.forEach(clearTimeout); timers = [];
     cancelAnimationFrame(wandAnim); cancelAnimationFrame(loopId); loopId = 0; whineStop();
-    stage.classList.remove('won', 'boom', 'cast', 'holding', 'scratched', 'flat2');
+    stage.classList.remove('won', 'boom', 'cast', 'holding', 'scratched', 'flat2', 'scratchready');
     body.classList.remove('won', 'boomed', 'flatline');
     document.querySelectorAll('.plaster').forEach(el => el.classList.remove('on'));
     holding = false; p = 0; scratchDone = false; sMoves = 0;
